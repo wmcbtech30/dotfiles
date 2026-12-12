@@ -1,0 +1,57 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[](fg:#106ebe)\
+$os\
+$python\
+$username[](fg:#106ebe) \
+[](fg:#ffffff)$hostname[](fg:#ffffff) \
+$git_status\n\
+$directory$git_branch\
+"""
+add_newline = true
+
+[os]
+format = "[$symbol](bg:#106ebe)"
+disabled = false
+
+[os.symbols]
+Debian = "🍥 "
+
+[python]
+# There is a '[ ]' spacing gap at the end so the username module is consistently spaced whether venv is activated or not
+format = '[$symbol$virtualenv ](bg:#fffe42 fg:#000000)[ ](bg:#106ebe)'
+symbol = "🐍 "
+# Do not trigger this module when files with .py exists because we only need to show the venv
+detect_extensions = [ "!py" ]
+
+[username]
+show_always = true
+style_user = "bg:#106ebe fg:#ffffff"
+style_root = "bg:#106ebe fg:#ff3333"
+format = '[$user]($style)'
+disabled = false
+
+[hostname]
+ssh_only = false
+format = "[$hostname](bg:#ffffff fg:#106ebe)"
+disabled = false
+
+[directory]
+format = '[ 📂 $path ](fg:#67fff0)'
+
+[git_status]
+format = '[$all_status\[$ahead_behind\]](fg:#67fff0)'
+diverged = '󰒟'
+up_to_date = ''
+ahead = '󰅒'
+behind = '󰥕'
+untracked = ''
+stashed = '󱧘'
+modified = ''
+staged = ''
+renamed = '󰑕'
+deleted = '󰩺'
+
+[git_branch]
+format = '[[on](fg#ffffff) $symbol$branch ](fg:#37bf82)'
