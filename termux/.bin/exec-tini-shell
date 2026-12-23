@@ -1,5 +1,20 @@
 #!/data/data/com.termux/files/usr/bin/sh
 
+# This is only applicable for devices with aggressive process killing
+# Such as ColorOS 11+ - In addition to Athena background killing service (com.coloros.athena)
+# The kernel would also kill background or empty processes once the device is running low on memory:
+# https://github.com/oppo-source/android_kernel_oppo_sm6125/blob/oppo/sm6125_r_11.1/drivers/staging/android/lowmemorykiller.c#L540-L551
+# https://github.com/oppo-source/android_kernel_oppo_sm6125/blob/oppo/sm6125_r_11.1/drivers/staging/android/lowmemorykiller.c#L563
+# https://github.com/oppo-source/android_kernel_oppo_sm6125/blob/oppo/sm6125_r_11.1/drivers/staging/android/lowmemorykiller.c#L633
+# https://github.com/oppo-source/android_kernel_oppo_sm6125/blob/oppo/sm6125_r_11.1/drivers/staging/android/lowmemorykiller.c#L640-L657
+# https://github.com/oppo-source/android_kernel_oppo_sm6125/blob/oppo/sm6125_r_11.1/drivers/staging/android/lowmemorykiller.c#L690
+# https://github.com/oppo-source/android_kernel_oppo_sm6125/blob/oppo/sm6125_r_11.1/drivers/staging/android/lowmemorykiller.c#L697
+# https://github.com/oppo-source/android_kernel_oppo_sm6125/blob/oppo/sm6125_r_11.1/drivers/staging/android/lowmemorykiller.c#L737
+# https://github.com/oppo-source/android_kernel_oppo_sm6125/blob/oppo/sm6125_r_11.1/oplus_native_features.mk#L97
+
+# This script launches a shell session then termux-services runit services (if present) under tini, the main session must not be killed otherwise configured runit services would also be killed if termux-services is installed and configured.
+# For tmux, it will explicitly launch the SHELL set below instead of this wrapper.
+
 export SHELL=/data/data/com.termux/files/usr/bin/fish
 
 # Bypass Tini for noninteractive command execution.
