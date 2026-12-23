@@ -1,0 +1,19 @@
+#!/data/data/com.termux/files/usr/bin/sh
+
+export SHELL=/data/data/com.termux/files/usr/bin/fish
+
+# Bypass Tini for noninteractive command execution.
+case "${1:-}" in
+    -c)
+        exec "$SHELL" "$@"
+        ;;
+esac
+
+# Prevent nested Tini initialization.
+if [ "${TERMUX_TINI_ACTIVE:-}" = 1 ]; then
+    exec "$SHELL" "$@"
+fi
+
+export TERMUX_TINI_ACTIVE=1
+
+exec /data/data/com.termux/files/usr/bin/tini -s -- "$SHELL" "$@"
